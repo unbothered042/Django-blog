@@ -1,0 +1,92 @@
+{% extends "common.html" %}
+    {% block content %} 
+    {% load static %}
+
+    <h3 class="text-center">{{blog.title}}</h3>
+    {% include "message.html" %}
+    <div>
+        {% if blog.image %}
+            <img src="{{blog.image.url}}" class="card-image" alt="{{blog.title}}"/>
+            {% else %}
+            <img src="..." class=" card-image" alt="{{blog.title}}" />
+            {% endif %}
+
+            <p class="card-text mt 2">{{blog.content|linebreaks|urlize}}</p>
+            {% if embed_link %}
+            <div class="ratio ratio-16x9 mt-3">
+                <iframe 
+                src="{{embed_link}}"
+                title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+                >
+                </iframe>
+            </div>
+            {% endif %}
+            <p class="card-text"><b>By:</b><span class= "fw-medium">{{blog.author.first_name}} {{blog.author.last_name}}</span></p>
+            <p>{{blog.created_at}}</p>
+            <div>
+                {% if request.user == blog.author or request.user.is_staff %}
+            </div>
+            <a href="{% url "edit-post2" blog.id %}" class="btn btn-warning">Edit Post</a>
+            <a href="{% url "deletepost" blog.pk %}" class="btn btn-danger">Delete</a>
+            {% endif %}
+    </div>
+    
+    
+        <form id="reaction-form" method="post">
+            {% csrf_token %}
+            <button type="button" class="btn btn-light" onclick="sendReaction('😊')">😊</button>
+            <button type="button" class="btn btn-light" onclick="sendReaction('😂')">😂</button>
+            <button type="button" class="btn btn-light" onclick="sendReaction('❤️')">❤️</button>
+            <button type="button" class="btn btn-light" onclick="sendReaction('👍')">👍</button>
+            <button type="button" class="btn btn-light" onclick="sendReaction('😡')">😡</button>
+        </form>
+
+        
+        <div>
+            <h5>Comments</h5>
+            <ul>
+                {% for comment in blog.comments.all %}
+                <li><strong>{{ comment.user.username }}:</strong> {{ comment.text }}</li>
+                {% endfor %}
+            </ul>
+            <form id="comment-form" method="post">
+                {% csrf_token %}
+                <textarea name="text" required></textarea>
+                <button type="button" onclick="sendComment()">Add Comment</button>
+            </form>
+        </div>
+
+        <!-- AJAX Scripts -->
+        <script>
+        function sendReaction(emoji) {
+            fetch("{% url 'add-reaction' blog.id %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}",
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "emoji=" + encodeURIComponent(emoji)
+            }).then(response => response.json()).then(data => {
+                if(data.success) { location.reload(); }
+            });
+        }
+
+        function sendComment() {
+            const text = document.querySelector('#comment-form textarea').value;
+            fetch("{% url 'add-comment' blog.id %}", {
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": "{{ csrf_token }}",
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "text=" + encodeURIComponent(text)
+            }).then(response => response.json()).then(data => {
+                if(data.success) { location.reload(); }
+            });
+        }
+        </script>
+
+    {% endblock content %}

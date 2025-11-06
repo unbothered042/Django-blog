@@ -1,0 +1,68 @@
+{% extends "common.html" %}
+{% block content %}
+{% load static %}
+
+    {% comment %} <B>HOME PAGE</B> {% endcomment %}
+    {% comment %} <h3 class="color-text">Welcome back {{name}}</h3> {% endcomment %}
+    {% comment %} <p>{{name}} is {{age}} years old</p> {% endcomment %}
+    
+    {% comment %} <b class = "color-text">Roles</b>
+    <ul>
+      {% for role in roles %}
+      <li>{{role}}</li>
+      {% endfor %}
+    </ul>
+
+    {% if age > 18%}
+    <button>Proceed</button>
+    {% else %}
+    <b>You are not eligible</b>
+    {% endif %} {% endcomment %}
+
+    {% comment %} <img src="{% static 'images/wal5.jfif'%}" alt=""height= "200"> {% endcomment %}
+
+
+    <section class="bg-dark text-light text-center py-5">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Unmasking the Shadows</h1>
+            <p class="lead">True stories of notorious criminals and unsolved mysteries</p>
+            <a href="{% url 'blog' %}" class="btn btn-danger btn-lg mt-3">View All Cases</a>
+        </div>
+    </section>
+
+
+
+
+
+    <section class="container my-5">
+        <h2 class="text-center mb-4 text-uppercase">Latest Investigations</h2>
+        <div class="row g-4">
+            {% for blog in blogs  %}
+            <div class="col-md-4">
+                <div class="card bg-dark text-light h-100 shadow">
+                {% if blog.image %}
+                    <img src="{{ blog.image.url }}" class="card-img-top" alt="{{ blog.title }}">
+                {% else %}
+                    <img src="{% static 'images/default-blog.jpg' %}" class="card-img-top" alt="{{ blog.title }}">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ blog.title }}</h5>
+                    <p class="card-text">{{ blog.content|truncatewords:20 }}</p>
+                    <a href="{% url 'single-blog' blog.id %}" class="btn btn-outline-danger">Read More</a>
+                </div>
+                </div>
+            </div>
+
+            {% comment %} {% empty %}
+
+            <p class="text-center text-muted">No cases yet.</p> {% endcomment %}
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+{% endblock content %}  

@@ -1,0 +1,21 @@
+.color-text{
+    color: red;
+}
+
+.card-image{
+    height: 200px !important;
+    object-fit: cover !important;
+}
+
+.dropdown-item.active , .dropdown-item:active{
+    text-decoration: none !important;
+    color: black !important;
+    background-color: whitesmoke !important;
+}
+
+
+.form-control:focus{
+    border: 1px solid black !important;
+    box-shadow: none !important;
+    
+}

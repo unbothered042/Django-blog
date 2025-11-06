@@ -1,0 +1,22 @@
+{% extends "common.html" %}
+    {% block content %} 
+    {% load static %}
+    {% include "message.html" %}
+        
+        <div class="container col-md-4 mt-5 border p-3 rounded">
+            <h3 class="text-center h5">Add Post</h3>
+
+            <form action="{% url "add-post" %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <input type="text" placeholder="Title" class="form-control mb-2" name='title'>
+                
+                <label for="">Upload Image</label>
+                <input type="file" accept="image/*" placeholder="Title" class="form-control mb-2" name="image">
+                
+                <textarea rows='7' name="content" id="" class="form-control mb-2" placeholder="Content"></textarea>
+                
+                <button class="btn btn-primary w-100">Post</button>
+            </form>
+
+        </div>
+    {% endblock %}

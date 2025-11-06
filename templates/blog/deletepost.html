@@ -1,0 +1,13 @@
+{% extends "common.html" %}
+{% block content %}
+
+
+    <div class="container col-md-4 mt-5 border p-3 rounded">
+        <h3 class="text-center h5">Delete Post</h3>
+        <p>Are you sure you want to delete <strong>{{ blog.title }}</strong>?</p>
+        <form action="{% url 'deletepost' blog.pk %}" method="post">
+            {% csrf_token %}
+            <button class="btn btn-danger w-100">Yes, Delete</button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "common.html" %}
+{% block content %}
+{% load static %}
+{% include "message.html" %}
+
+<table class="table my-3 container table-striped">
+    <h4 class="text-center my-2">Blog Management</h4>
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Title</th>
+            <th scope="col">Author</th>
+            <th scope="col">Approved</th>
+            <th scope="col">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for blog in blogs %}
+        <tr>
+            <th scope="row">{{ forloop.counter }}</th>
+            <td>{{ blog.title }}</td>
+            <td>{{ blog.author }}</td>
+            <td>
+                {% if blog.approved %}
+                    <span class="badge bg-success">Yes</span>
+                {% else %}
+                    <span class="badge bg-secondary">No</span>
+                {% endif %}
+            </td>
+            <td>
+                <div class="dropdown">
+                    <span data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-three-dots-vertical"></i>
+                    </span>
+                    <ul class="dropdown-menu">
+                        <li>
+                            <a class="dropdown-item" href="{% url 'single-blog' blog.id %}">View</a>
+                        </li>
+                        {% if not blog.approved %}
+                        <li>
+                            <a class="dropdown-item text-success" href="{% url 'approve-blog' blog.id %}">Approve</a>
+                        </li>
+                        {% endif %}
+                        <li>
+                            <a class="dropdown-item text-danger" href="{% url 'delete-blog' blog.id %}">Delete</a>
+                        </li>
+                    </ul>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

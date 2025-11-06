@@ -1,0 +1,43 @@
+{% extends "common.html" %}
+    {% block content %} 
+    {% load static %}
+    {% include "message.html" %}
+
+    <h3 class="text-center mt-2">Blogs</h3>
+    {% comment %} <div class="alert alert-danger col-2 fixed-bottom ms-auto me-2"></div> {% endcomment %}
+
+
+    <p></p>
+
+
+    <div class="container">
+        
+        <div>
+            <a href="{% url "add-post" %}" class="btn btn-sm btn-dark mb-2"> Add Post</a>
+            
+            <a href="{% url "add-post2" %}" class="btn btn-sm btn-dark ms-2"> Add Post 2</a>
+        </div>
+        <div class="row">
+            {% for blog in blogs %}
+            
+            
+            <div class="col-md-4 mb-3">
+            <div class="card" style="width: 18rem">
+                {% if blog.image %}
+                <img src="{{blog.image.url}}" class="card-img-top card-image" alt="{{blog.title}}"/>
+                {% else %}
+                <img src="..." class="card-img-top card-image" alt="{{blog.title}}" />
+                {% endif %}
+                <div class="card-body">
+                <h5 class="card-title">Title: {{blog.title}}</h5>
+                <p class="card-text color-text">{{blog.content|slice:"0:50"}}...</p>
+                <p class="card-text fw-medium text-end" >{{blog.author.first_name}} {{blog.author.last_name}} </p>
+                <a href="{% url "single-blog" blog.id %}" class="btn btn-primary">Read More...</a>
+                </div>
+            </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    {% endblock content %}

@@ -1,0 +1,5 @@
+{% if messages  %}
+    {% for message in messages  %}
+        <div class="alert alert-{{message.tags}} col-2 fixed-bottom ms-auto me-2">{{message}}</div>
+    {% endfor %}
+{% endif %}
